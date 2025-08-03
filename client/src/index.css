@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* EXEPixelPerfect Font Declaration */
+@font-face {
+  font-family: 'EXEPixelPerfect';
+  src: url('/fonts/EXEPixelPerfect (1).ttf') format('truetype');
+  font-display: block;
+  font-weight: normal;
+  font-style: normal;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans bg-background text-foreground;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    /* Pixel-perfect rendering */
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    font-smooth: never;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: unset;
+  }
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+/* Sea mosaic background pattern with seamless tiling */
+.sea-mosaic-bg {
+  background-image: url('/assets/fondo mosaico.png');
+  background-repeat: repeat;
+  background-size: auto; /* Use original asset size */
+  background-position: 0 0;
+  image-rendering: auto; /* Smooth rendering for better blending */
+  /* Add subtle overlay to blend seams */
+  position: relative;
+}
+
+.sea-mosaic-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, 
+    rgba(59, 130, 246, 0.1) 0%, 
+    rgba(16, 185, 129, 0.05) 25%, 
+    rgba(59, 130, 246, 0.1) 50%, 
+    rgba(16, 185, 129, 0.05) 75%, 
+    rgba(59, 130, 246, 0.1) 100%);
+  background-size: 128px 128px;
+  animation: seamBlend 20s linear infinite;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+@keyframes seamBlend {
+  0% { background-position: 0 0; }
+  100% { background-position: 128px 128px; }
+}
+
+/* Pixel Art Text Rendering */
+.pixel-text {
+  font-family: 'EXEPixelPerfect', monospace;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  font-smooth: never;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  text-rendering: optimizeSpeed;
+}
+
+/* Pixel Perfect Scaling Classes */
+.pixel-scale-50 {
+  font-size: 0.5em;
+  line-height: 1;
+}
+
+.pixel-scale-100 {
+  font-size: 1em;
+  line-height: 1;
+}
+
+.pixel-scale-150 {
+  font-size: 1.5em;
+  line-height: 1;
+}
+
+.pixel-scale-200 {
+  font-size: 2em;
+  line-height: 1;
+}
+
+/* Loading screen animations */
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes wave-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
